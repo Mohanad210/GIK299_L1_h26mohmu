@@ -37,6 +37,12 @@
                         // Fråga vilken enhet vinden anges i.
                         Console.WriteLine("Vill du ange vinden i km/h eller m/s? (skriv 'km/h' eller 'm/s')");
                         string enhet = Console.ReadLine();
+                        // Fråga igen tills användaren skriver "km/h" eller "m/s"
+                        while (enhet != "km/h" && enhet != "m/s")
+                        {
+                            Console.WriteLine("Fel! Skriv 'km/h' eller 'm/s':");
+                            enhet = Console.ReadLine();
+                        }
 
                         Console.WriteLine("Ange vindhastigheten:");
                         while (!double.TryParse(Console.ReadLine(), out vind))
@@ -63,6 +69,26 @@
 
                         // Skriv ut resultatet med en decimal
                         Console.WriteLine("Wind chill-faktorn är " + wct.ToString("F1") + " grader.");
+
+                        // Klassificera WCT-värdet med en if-else-kedja
+                        // Bara den första grenen som är sann körs, därför börjar vi med varmaste
+                        if (wct > -25)
+                        {
+                            
+                           Console.WriteLine("Kallt");
+                        }
+                        else if (wct >= -35)
+                        {
+                            Console.WriteLine("Mycket kallt");
+                        }
+                        else if (wct >= -60)
+                        {
+                            Console.WriteLine("Risk för frostskada");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Stor risk för frostskada");
+                        }
                         break;
                     case "2":
                         // Avsluta programmet
